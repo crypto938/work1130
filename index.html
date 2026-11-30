@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2022 개정 교육과정 총론 - 고등학교 교사용 인터랙티브 가이드</title>
+  <style>
+    @font-face {
+      font-family: 'BusanDandiGothicB';
+      src: url('./부산단디고딕B.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --yellow: #fdb813;
+      --charcoal: #2b2b2b;
+      --muted: #666666;
+      --border: #e5e5e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'BusanDandiGothicB', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* Geometric Motifs from DESIGN.md */
+    .hero {
+      position: relative;
+      padding: 64px 24px 56px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 22px solid var(--yellow);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      right: 8%;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      pointer-events: none;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--charcoal);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--charcoal);
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--charcoal);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-pills a:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 48px 24px;
+    }
+    section.alt {
+      background: var(--surface);
+    }
+    .sec-title {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--charcoal);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+    .tab-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
+      border-left: 5px solid var(--yellow);
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* School Type Selector */
+    .school-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .school-btn {
+      background: var(--surface);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .school-btn.active {
+      background: var(--charcoal);
+      color: #ffffff;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-box.highlight { background: var(--yellow); }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--charcoal); }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .stat-box.highlight .stat-label { color: var(--charcoal); }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--charcoal); }
+    .progress-bar {
+      height: 12px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      transition: width 0.3s;
+    }
+
+    /* Media & PDF */
+    .media-box {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    video {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+    }
+    iframe.pdf-frame {
+      width: 100%;
+      height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .btn-download {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--yellow);
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">2022 개정 교육과정 총론</div>
+      <h1>고등학교 교사용<br />인터랙티브 핵심 가이드</h1>
+      <p>핵심 요약본 PDF와 모션그래픽 영상을 한곳에서 확인하고, 학교 유형별 이수 학점과 현장 체크리스트를 직접 점검해 보세요.</p>
+      <div class="nav-pills">
+        <a href="#interactive">핵심 요약 탐색</a>
+        <a href="#video-section">모션그래픽 영상</a>
+        <a href="#pdf-section">핵심요약본 PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="interactive" class="alt">
+    <div class="container">
+      <h2 class="sec-title">1. 핵심 요약 인터랙티브 탐색</h2>
+      <p class="sec-sub">원하는 주제를 클릭하여 고등학교 교육과정 핵심 사항을 확인하세요.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab1', this)">고교학점제 & 졸업 요건</button>
+        <button class="tab-btn" onclick="openTab('tab2', this)">학교 유형별 학점 비교</button>
+        <button class="tab-btn" onclick="openTab('tab3', this)">공통·선택 과목 기준</button>
+        <button class="tab-btn" onclick="openTab('tab4', this)">교사 현장 체크리스트</button>
+      </div>
+
+      <div id="tab1" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>01. 총 이수 학점 (192학점)</h3>
+            <p>고등학교 3년간 최소 192학점 이수 (교과(군) 174학점 + 창의적 체험활동 18학점)</p>
+          </div>
+          <div class="card">
+            <h3>02. 교육과정 이수와 졸업 연계</h3>
+            <p>출석 중심 진급·졸업에서 벗어나 과목별 이수 기준을 충족해 학점을 취득해야 졸업 가능합니다.</p>
+          </div>
+          <div class="card">
+            <h3>03. 학기 단위 과목 편성·운영</h3>
+            <p>교과목 개설, 수업, 평가, 학점 취득 판정을 학기 단위로 운영하고 학생·학부모에게 안내합니다.</p>
+          </div>
+          <div class="card">
+            <h3>04. 이수 학점 적정 관리</h3>
+            <p>교과(군) 총 이수 학점(174학점)을 초과 이수하는 학점이 과도하지 않도록 관리합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab2" class="tab-panel">
+        <div class="school-btns">
+          <button class="school-btn active" onclick="selectSchool('general', this)">일반 고등학교</button>
+          <button class="school-btn" onclick="selectSchool('special', this)">특수 목적 고등학교</button>
+          <button class="school-btn" onclick="selectSchool('vocational', this)">특성화고 · 마이스터고</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-num" id="s-subject">174학점</div><div class="stat-label">교과(군) 총 이수</div></div>
+          <div class="stat-box"><div class="stat-num" id="s-required">84학점</div><div class="stat-label" id="s-req-label">필수 이수 학점</div></div>
+          <div class="stat-box"><div class="stat-num">18학점</div><div class="stat-label">창의적 체험활동</div></div>
+          <div class="stat-box highlight"><div class="stat-num">192학점</div><div class="stat-label">졸업 총 이수 학점</div></div>
+        </div>
+      </div>
+
+      <div id="tab3" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>필수 이수 학점 유연화</h3>
+            <p>학생의 진로 및 발달 수준 등을 고려하여 필수 이수 학점 수를 학생별로 다르게 정할 수 있습니다.</p>
+          </div>
+          <div class="card">
+            <h3>기초 교과 영역 50% 상한</h3>
+            <p>기초 교과 영역(국어·수학·영어·한국사) 학점 총합은 총 이수 학점의 50%를 초과하지 않도록 편성합니다.</p>
+          </div>
+          <div class="card">
+            <h3>진로·학업 설계 지도</h3>
+            <p>학생이 자신의 진로와 적성에 따라 과목을 선택할 수 있도록 진로·학업 설계 지도를 반영합니다.</p>
+          </div>
+          <div class="card">
+            <h3>타교 이수 인정</h3>
+            <p>학교에서 개설하지 않은 선택 과목 이수를 희망할 경우, 다른 학교에서의 이수를 인정합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab4" class="tab-panel">
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()" /> 192학점 (교과 174 + 창체 18) 편성·운영 계획 점검</label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()" /> 학기 단위 과목 개설 및 학생·학부모 안내 체계 구축</label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()" /> 기초 교과 영역 50% 상한 준수 및 학생 선택권 보장</label>
+        <label class="check-item"><input type="checkbox" onchange="updateProgress()" /> 과목별 이수 기준 도달을 위한 미이수 예방·보충 지도 준비</label>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video-section">
+    <div class="container">
+      <h2 class="sec-title">2. 핵심 요약 모션그래픽 영상</h2>
+      <p class="sec-sub">경쾌한 배경음악과 함께 24초 만에 핵심 내용을 확인하세요.</p>
+      <div class="media-box">
+        <video controls preload="metadata">
+          <source src="./고등학교_교육과정_총론_모션그래픽.mp4" type="video/mp4" />
+          브라우저가 MP4 재생을 지원하지 않습니다.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="pdf-section" class="alt">
+    <div class="container">
+      <h2 class="sec-title">3. 고등학교 교육과정 총론 핵심요약본 PDF</h2>
+      <p class="sec-sub">웹페이지에서 바로 열람하거나 파일로 다운로드할 수 있습니다.</p>
+      <div class="media-box">
+        <iframe class="pdf-frame" src="./고등학교_교육과정_총론_핵심요약.pdf" title="핵심요약본 PDF"></iframe>
+        <a class="btn-download" href="./고등학교_교육과정_총론_핵심요약.pdf" download>핵심요약본 PDF 다운로드</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    2022 개정 교육과정 총론 시안 개발 연구 · 고등학교 교사용 인터랙티브 가이드
+  </footer>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const schoolData = {
+      general: { req: '84학점', label: '필수 이수 학점' },
+      special: { req: '75학점', label: '필수 (자율 중 68↑ 전공)' },
+      vocational: { req: '64 + 80', label: '보통 64학점 + 전문 80학점' }
+    };
+
+    function selectSchool(type, btn) {
+      document.querySelectorAll('.school-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('s-required').textContent = schoolData[type].req;
+      document.getElementById('s-req-label').textContent = schoolData[type].label;
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll('#tab4 input[type="checkbox"]');
+      const checked = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('progressFill').style.width = `${(checked / checks.length) * 100}%`;
+    }
+  </script>
+</body>
+</html>
